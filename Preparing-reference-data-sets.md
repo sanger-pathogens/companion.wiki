@@ -62,6 +62,10 @@ gt gff3 -sort -retainids -tidy input.gff3 > input.clean.gff3
 ```
 Then, continue working with the cleaned file `input.clean.gff3`. The command above will also provide error messages if the file is broken in such a way that it cannot be automatically fixed.
 
+Please note that the `polypeptide` features should all have a 'product' attribute of the following form (example): `product=term%3Dser%2Fthr protein phosphatase family protein`, i.e. the product description for that polypeptide, prefixed by 'term=' and GFF3-escaped.
+
+The exports from GeneDB (ftp://ftp.sanger.ac.uk/pub/project/pathogens/gff3) all follow this format so they should be usable as reference input out of the box. For flat file tables from EuPathDB ('Gene Information Tables', e.g. from http://amoebadb.org/common/downloads/Current_Release/EhistolyticaHM1IMSS/txt), we also provide a Python library and script to convert them, [EuPathTables](https://github.com/satta/eupathtables).
+
 ### Structure of a reference database
 A reference database is technically just a directory subtree with a predefined structure. Hence it is not a real 'database' in the strongest sense, but filesystem based. It is usually identified by the topmost directory in this subtree, in which each organism in turn has its own subdirectory. 
 For instance, for a reference directory `references` with three reference organisms `LmjF`, `LbrM` and `Tb927` you would have the following tree:
@@ -172,6 +176,9 @@ new_species.pl --species=my_species_code
 gff2gbSmallDNA.pl reference.gff3 reference.fasta  1000 sampled.gb
 etraining --species=my_species_code sampled.gb
 ```
+
+This will create the necessary files in the corresponding species subdirectory in the `AUGUSTUS_CONFIG_PATH` directory that can be referenced in the `references-in.json` file.
+Please note that it might improve the performance of the model if the `optimize_augustus.pl` script is run on the resulting models. Please check the training HOWTO linked above for more details on this step.
 
 #### SNAP
 TODO
