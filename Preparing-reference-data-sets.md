@@ -159,7 +159,7 @@ find .. -name 'proteins.fasta' | xargs cat > all_prots.fasta
 find .. -name 'ggline.gg' | xargs cat > all_gg.txt
 formatdb -i all_prots.fasta
 blastall -p blastp -m 8 -e 1e-5 -d all_prots.fasta -i all_prots.fasta > b.out 
-orthomcl.pl --mode 3 --blast_file b .out --gg_file all_gg.txt
+orthomcl.pl --mode 3 --blast_file b.out --gg_file all_gg.txt
 ```
 Then, move the `all_orthomcl.out` file from the created `orthomclXXXX` directory (where XXXXX is a number) to the `_all` directory. That's it!
 
