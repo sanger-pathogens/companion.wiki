@@ -2,8 +2,6 @@
 
 This document will briefly outline the steps necessary to set up a reference database for the _Companion_ annotation pipeline.
 
-For any detailed questions or support, just contact [ss34@sanger.ac.uk](mailto:ss34@sanger.ac.uk).
-
 ### Why do I need a reference database?
 _Companion_ uses pre-compiled information about the reference organisms to drive certain reference-based steps, for example:
 
