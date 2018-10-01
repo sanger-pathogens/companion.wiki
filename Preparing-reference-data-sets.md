@@ -179,6 +179,8 @@ This will create the necessary files in the corresponding species subdirectory i
 Please note that it might improve the performance of the model if the `optimize_augustus.pl` script is run on the resulting models. Please check the training HOWTO linked above for more details on this step.
 
 #### SNAP
-TODO
+
+We recommend that SNAP is not used (it is disable in the configuration included in the distribution),
+as it has not provided useful results in this pipeline.
 
 
